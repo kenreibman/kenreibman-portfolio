@@ -1,0 +1,485 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant can-hover (@media (hover: hover));
+
+/* ==========================================================================
+   Design system modeled on eve.legal: warm cream/parchment light surfaces,
+   navy and midnight dark bands with atmospheric sunrise/sunset glows,
+   onyx ink/footer, Source Serif 4 display headings over Geist sans & mono,
+   and crisp rounded-rectangle buttons.
+   ========================================================================== */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+
+  --color-black: #1d1d1d;
+  --color-page: #fffdf5;
+  --color-surface: #f5f2e6;
+  --color-surface-2: #ede8d5;
+  --color-ink: #1d1d1d;
+  --color-subtle: #5d5c56;
+  --color-hairline: rgba(29, 29, 29, 0.12);
+
+  --color-cream: #fffdf5;
+  --color-cream-dark: #ede8d5;
+  --color-onyx: #1d1d1d;
+  --color-brand: #0f2544;
+  --color-brand-900: #0a1a32;
+  --color-brand-800: #183660;
+  --color-brand-700: #25589c;
+  --color-brand-400: #5b8fd9;
+  --color-brand-200: #bfd6f6;
+  --color-midnight: #131f3b;
+  --color-midnight-800: #1e2f56;
+  --color-midnight-700: #2c4375;
+  --color-persimmon: #ff7860;
+  --color-golden: #ffc247;
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root,
+[data-theme="cream"] {
+  --radius: 0.625rem;
+  --background: #fffdf5;
+  --foreground: #1d1d1d;
+  --card: #fffdf5;
+  --card-foreground: #1d1d1d;
+  --popover: #fffdf5;
+  --popover-foreground: #1d1d1d;
+  --primary: #1d1d1d;
+  --primary-foreground: #fffdf5;
+  --secondary: #ede8d5;
+  --secondary-foreground: #1d1d1d;
+  --muted: #f5f2e6;
+  --muted-foreground: #5d5c56;
+  --accent: #ede8d5;
+  --accent-foreground: #1d1d1d;
+  --destructive: #cd4358;
+  --border: rgba(29, 29, 29, 0.16);
+  --input: rgba(29, 29, 29, 0.24);
+  --ring: var(--color-brand-700);
+
+  --surface-primary: #fffdf5;
+  --surface-secondary: #ede8d5;
+  --theme-hairline: rgba(29, 29, 29, 0.10);
+
+  --btn-primary-bg: #1d1d1d;
+  --btn-primary-fg: #fffdf5;
+  --btn-primary-hover: #333330;
+  --btn-secondary-bg: transparent;
+  --btn-secondary-fg: #1d1d1d;
+  --btn-secondary-border: rgba(29, 29, 29, 0.22);
+  --btn-secondary-hover: rgba(29, 29, 29, 0.06);
+}
+
+[data-theme="blue"],
+[data-theme="midnight"],
+[data-theme="onyx"] {
+  --theme-hairline: rgba(255, 253, 245, 0.14);
+
+  --btn-primary-bg: #fffdf5;
+  --btn-primary-fg: #1d1d1d;
+  --btn-primary-hover: #ede8d5;
+  --btn-secondary-bg: rgba(255, 253, 245, 0.06);
+  --btn-secondary-fg: #fffdf5;
+  --btn-secondary-border: rgba(255, 253, 245, 0.28);
+  --btn-secondary-hover: rgba(255, 253, 245, 0.14);
+}
+
+[data-theme="blue"] {
+  --surface-primary: var(--color-brand);
+}
+
+[data-theme="midnight"] {
+  --surface-primary: var(--color-midnight);
+}
+
+[data-theme="onyx"] {
+  --surface-primary: #1d1d1d;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+  }
+  body {
+    font-size: 16px;
+    letter-spacing: 0;
+  }
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-source-serif), Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    --cap-height: 0.66em;
+  }
+  h4 {
+    font-weight: 500;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- Primitives ---------------------------------------------------- */
+
+.ring-hairline {
+  box-shadow:
+    0 0 0 1px rgba(29, 29, 29, 0.1),
+    0 1px 2px rgba(29, 29, 29, 0.04);
+}
+
+/* The framed column: thin vertical rules at the edges of the content area. */
+@media (min-width: 1024px) {
+  .frame {
+    border-left: 1px solid var(--color-hairline);
+    border-right: 1px solid var(--color-hairline);
+  }
+}
+
+/* The glow stays inside its section, including at the edges of small screens. */
+.eve-glow-blue,
+.eve-glow-midnight,
+.eve-glow-cream {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background-color: var(--glow-base);
+}
+.eve-glow-blue,
+.glow-backdrop[data-theme="blue"] {
+  --glow-base: #0f2544;
+  --bloom:
+    radial-gradient(ellipse 34% 32% at 100% 32%, #4f9cf9 0%, transparent 90%),
+    radial-gradient(ellipse 32% 39% at 94% 46%, #8c82fc 10%, transparent 92%),
+    radial-gradient(ellipse 36% 33% at 77% 57%, #ff9270 14%, transparent 90%),
+    radial-gradient(ellipse 34% 27% at 78% 36%, #ffc978 4%, transparent 85%),
+    radial-gradient(ellipse 64% 70% at 85% 58%, #25589c, transparent 80%);
+}
+.eve-glow-midnight,
+.glow-backdrop[data-theme="midnight"] {
+  --glow-base: #131f3b;
+  --bloom:
+    radial-gradient(ellipse 35% 22% at 99% 29%, #ff846e, transparent 95%),
+    radial-gradient(ellipse 52% 40% at 98% 55%, #a48cf5, transparent 80%),
+    radial-gradient(ellipse 45% 48% at 98% 73%, #73b5ff, transparent 85%),
+    radial-gradient(ellipse 64% 56% at 84% 59%, #3b78e7, transparent 82%);
+}
+.eve-glow-cream,
+.glow-backdrop[data-theme="cream"] {
+  --glow-base: #fffdf5;
+  --bloom:
+    radial-gradient(ellipse 45% 38% at 97% 47%, #8ccaff, transparent 90%),
+    radial-gradient(ellipse 47% 43% at 81% 60%, #c2b3ff, transparent 90%),
+    radial-gradient(ellipse 60% 55% at 88% 63%, #ffc5ad 40%, transparent 90%);
+}
+.eve-glow-blue::before,
+.eve-glow-midnight::before,
+.eve-glow-cream::before {
+  content: "";
+  position: absolute;
+  inset: -4%;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--bloom);
+  filter: blur(30px);
+}
+.eve-glow-blue::after,
+.eve-glow-midnight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, var(--glow-base), transparent 20% 60%, var(--glow-base)),
+    linear-gradient(to right, var(--glow-base) 5%, transparent 96%);
+}
+
+/* ---------- Grainy painted gradients ------------------------------------- */
+/* Large soft colour fields, blurred, with film grain on top behind product UI.
+   Pick a palette with a g-* class. */
+
+.grad {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--g-base);
+}
+.grad::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  z-index: -2;
+  background:
+    radial-gradient(38% 42% at var(--g-p1, 18% 78%), var(--g1) 0%, transparent 70%),
+    radial-gradient(42% 46% at var(--g-p2, 72% 70%), var(--g2) 0%, transparent 72%),
+    radial-gradient(36% 40% at var(--g-p3, 82% 18%), var(--g3) 0%, transparent 70%),
+    radial-gradient(40% 44% at var(--g-p4, 30% 22%), var(--g4) 0%, transparent 72%);
+  filter: blur(36px) saturate(1.15);
+}
+.grad::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.38;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* iOS Safari (WebKit) lets blurred, blend-moded and animated children paint
+   outside a rounded clip, which shows as sharp corners on every card. The
+   radial gradients are already soft, so drop the blur, the blend mode and the
+   animations there. -webkit-touch-callout exists only on iOS. */
+@supports (-webkit-touch-callout: none) {
+  .grad,
+  .ring-hairline.overflow-hidden,
+  .rounded-2xl.overflow-hidden,
+  .rounded-3xl.overflow-hidden {
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+    mask-image: radial-gradient(white, black);
+  }
+  .grad {
+    transform: translateZ(0);
+  }
+  .grad::before,
+  .eve-glow-blue::before,
+  .eve-glow-midnight::before,
+  .eve-glow-cream::before {
+    filter: none;
+    animation: none;
+    inset: 0;
+  }
+  .grad::after {
+    mix-blend-mode: normal;
+    opacity: 0.2;
+    animation: none;
+  }
+}
+
+.g-ember { --g-base: #131f3b; --g1: #ff9270; --g2: #ffc978; --g3: #8c82fc; --g4: #183660; --g-p1: 72% 48%; --g-p2: 64% 24%; }
+.g-dusk { --g-base: #0f2544; --g1: #3b78e7; --g2: #2c4375; --g3: #73b5ff; --g4: #0a1a32; --g-p1: 25% 25%; --g-p3: 84% 64%; }
+.g-dawn { --g-base: #2c4375; --g1: #ffc978; --g2: #ff9270; --g3: #183660; --g4: #bfd6f6; --g-p1: 20% 22%; --g-p2: 60% 58%; }
+.g-moss { --g-base: #183660; --g1: #5b8fd9; --g2: #25589c; --g3: #bfd6f6; --g4: #0a1a32; }
+.g-tide { --g-base: #25589c; --g1: #8ccaff; --g2: #183660; --g3: #c2b3ff; --g4: #0f2544; --g-p1: 28% 72%; --g-p2: 70% 62%; }
+.g-iris { --g-base: #131f3b; --g1: #ff846e; --g2: #3b78e7; --g3: #a48cf5; --g4: #1e2f56; --g-p1: 75% 45%; --g-p2: 45% 65%; }
+
+/* Bottom fade so a white caption stays readable on any gradient or photo. */
+.caption-fade {
+  background: linear-gradient(to top, rgba(29, 29, 29, 0.5) 0%, rgba(29, 29, 29, 0.2) 45%, transparent 100%);
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in-up { animation: fade-in-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+}
+
+
+main:has(> .glow-backdrop) { position: relative; isolation: isolate; }
+.glow-backdrop {
+  position: absolute;
+  inset-inline: 0;
+  z-index: -1;
+  clip-path: inset(0);
+  pointer-events: none;
+}
+.glow-backdrop-view {
+  position: fixed;
+  inset: 0;
+  background-color: var(--surface-primary);
+}
+.glow-backdrop-view canvas, .glow-backdrop-view::after {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  width: 100%;
+  height: min(56.25rem, 100%);
+}
+.glow-backdrop-view::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bloom);
+  opacity: .65;
+  transition: opacity 1.2s;
+}
+.glow-backdrop-view[data-live]::before { opacity: 0; }
+[data-glow-position="left"] .glow-backdrop-view::before { transform: scaleX(-1); }
+.glow-backdrop-view canvas { opacity: 0; transition: opacity 1.2s; }
+.glow-backdrop-view[data-live] canvas { opacity: 1; }
+.glow-backdrop-view::after {
+  content: "";
+  background: linear-gradient(var(--surface-primary), transparent 24% 62%, var(--surface-primary));
+}
+[data-glow-position="left"] canvas, [data-glow-position="left"]::before, [data-glow-position="left"]::after { transform: scaleX(-1); }
+[data-glow-shared] { background-color: transparent !important; background-image: none !important; }
+[data-glow-shared]::before, [data-glow-shared]::after { content: none; }
+@media (prefers-reduced-motion: reduce) {
+  .glow-backdrop-view { position: absolute; }
+  .glow-backdrop-view canvas, .glow-backdrop-view::before { transition: none; }
+}
+
+.main-navigation { --nav-edge: var(--theme-hairline); color: var(--btn-secondary-fg); }
+.nav-blur {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: background-color 0.3s, box-shadow 0.3s, backdrop-filter 0.3s, -webkit-backdrop-filter 0.3s;
+}
+[data-nav-scrolled] > .nav-blur {
+  -webkit-backdrop-filter: blur(32px);
+  backdrop-filter: blur(32px);
+  background: color-mix(in srgb, var(--surface-primary) 80%, transparent);
+  box-shadow: inset 0 -1px 0 var(--nav-edge);
+}
+[data-nav-solid] > .nav-blur { background: var(--surface-primary); }
+
+html:has(#mobile-navigation-drawer[open]) { overflow: hidden; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .nav-blur { transition: none; }
+}
+/* ---------- Motion ------------------------------------------------------- */
+
+/* Scroll reveal: elements start low and transparent, then settle. */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Film grain that drifts slowly inside gradient cards.
+   Animates the tile offset instead of moving an oversized layer, so the grain
+   never extends past the card's rounded corners. */
+@keyframes grain-drift {
+  0% { background-position: 0 0; }
+  25% { background-position: -37px 23px; }
+  50% { background-position: 29px -41px; }
+  75% { background-position: -19px -13px; }
+  100% { background-position: 0 0; }
+}
+/* The colour fields breathe, so a still card never feels frozen. */
+@keyframes grad-breathe {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(2.5%, -2%) scale(1.06); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .grad::after { animation: grain-drift 1.4s steps(5) infinite; }
+  .grad::before { animation: grad-breathe 14s ease-in-out infinite; }
+}
+
+/* Typing indicator dots. */
+@keyframes typing-dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.35; }
+  30% { transform: translateY(-3px); opacity: 1; }
+}
+.typing-dot { animation: typing-dot 1.1s ease-in-out infinite; }
+
+/* Voice level bars. */
+@keyframes wave {
+  0%, 100% { height: 5px; }
+  50% { height: 22px; }
+}
+.wave-bar { height: 5px; animation: wave 0.9s ease-in-out infinite; }
+
+/* A chat bubble or row arriving. */
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.pop-in { animation: pop-in 0.38s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+@keyframes tab-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Crisp warm hairline row dividers used in tables and FAQs. */
+.dotted-row {
+  background-image: linear-gradient(to right, rgba(29, 29, 29, 0.16) 0%, rgba(29, 29, 29, 0.16) 100%);
+  background-size: 100% 1px;
+  background-repeat: no-repeat;
+  background-position: left bottom;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------- Leading trim ------------------------------------------------- */
+/* Shaves empty leading above the cap height and below the baseline. Serif
+   headings override --cap-height to 0.66em; sans falls back to 0.727em. */
+.el-trim::before,
+.el-trim::after {
+  content: "";
+  display: table;
+}
+.el-trim::before { margin-bottom: calc((1lh - var(--cap-height, 0.727em)) / -2); }
+.el-trim::after { margin-top: calc((1lh - var(--cap-height, 0.727em)) / -2); }
+
+/* Phones have no side frame (see BlockSection), so sections need less side padding too. */
+@media (max-width: 639px) {
+  .block-body.px-6 {
+    padding-inline: 1rem;
+  }
+}
