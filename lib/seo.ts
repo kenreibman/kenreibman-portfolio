@@ -1,7 +1,7 @@
 export const SITE_URL = "https://kenreibman.com";
 export const SITE_TITLE = "Ken Reibman | Founder of Kenstera";
 export const SITE_DESCRIPTION =
-  "Ken Reibman is the founder of Kenstera, a studio helping businesses grow through user experience design, custom websites and software automation.";
+  "Ken Reibman founded Kenstera to bring beautiful websites, law firm automation, and marketing together under one roof.";
 
 export const shareImage = {
   url: "/og.jpg",

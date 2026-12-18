@@ -1,4 +1,4 @@
-import { EMAIL, NAME, profiles, STUDIO } from "./profile";
+import { NAME, STUDIO } from "./profile";
 import { SITE_URL } from "./seo";
 
 export function profileSchema() {
@@ -31,12 +31,15 @@ export function profileSchema() {
         familyName: "Reibman",
         jobTitle: "Founder",
         worksFor: { "@type": "Organization", name: "Kenstera", url: STUDIO },
-        email: EMAIL,
+        email: "ken@kenstera.com",
         telephone: "+1-929-357-9256",
         url: SITE_URL,
-        image: `${SITE_URL}/images/ken.webp`,
-        knowsAbout: ["user experience", "bespoke design", "software engineering", "artificial intelligence", "web development"],
-        sameAs: profiles.map(({ href }) => href),
+        knowsAbout: ["web design", "law firm automation", "marketing"],
+        sameAs: [
+          "https://github.com/kenreibman",
+          "https://www.linkedin.com/in/kenreibman",
+          `${STUDIO}/team`,
+        ],
       },
     ],
   };

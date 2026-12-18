@@ -4,7 +4,6 @@ import { SITE_URL } from "./lib/seo";
 const config: NextConfig = {
   poweredByHeader: false,
   turbopack: { root: __dirname },
-  images: { formats: ["image/avif", "image/webp"] },
   async redirects() {
     return [
       {
