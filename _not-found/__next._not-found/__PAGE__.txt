@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:I[5680,["345","static/chunks/app/not-found-fd42460eadb5a4f7.js"],""]
+3:I[6656,[],"OutletBoundary"]
+4:"$Sreact.suspense"
+0:{"rsc":["$","$1","c",{"children":[["$","main",null,{"className":"missing","children":[["$","h1",null,{"className":"dot-heading","children":"404 — Page not found."}],["$","$L2",null,{"className":"inline-block","href":"/","children":"Back to Ken Reibman"}]]}],null,["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"e8LH0PgZL_IP_7GBzcn5Q"}
+5:null

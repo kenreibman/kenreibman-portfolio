@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: https://kenreibman.com
+Sitemap: https://kenreibman.com/sitemap.xml
