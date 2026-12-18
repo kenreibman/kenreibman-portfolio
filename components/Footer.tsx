@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { EMAIL, MAILTO, NAME, PHONE, profiles, STUDIO, TEL } from "@/lib/profile";
 import { Container } from "@/components/el/ui";
@@ -23,7 +24,7 @@ export function Footer() {
     <footer data-theme="onyx" data-nav-theme="dark" className="bg-onyx pt-14 pb-10 text-sm text-cream">
       <Container>
         <div className="flex flex-wrap items-center justify-between gap-6 border-b border-cream/20 pb-8 lg:pb-10">
-          <a href="/#home" className="text-[26px] leading-none font-semibold tracking-[-0.045em]">{NAME}</a>
+          <Link href="/#home" className="text-[26px] leading-none font-semibold tracking-[-0.045em]">{NAME}</Link>
           <address className="flex flex-wrap gap-x-6 not-italic">
             <a className={link} href={MAILTO}>{EMAIL}</a>
             <a className={link} href={TEL}>{PHONE}</a>

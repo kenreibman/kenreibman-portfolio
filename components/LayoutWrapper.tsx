@@ -6,12 +6,12 @@ import { Footer } from "@/components/Footer";
 export function LayoutWrapper({ children }: { children: ReactNode }) {
   return (
     <>
-      <a href="#main" className="sr-only z-[60] bg-page focus:fixed focus:top-4 focus:left-4 focus:not-sr-only focus:p-3">
+      <a href="#main" className="fixed top-4 left-4 z-[60] -translate-y-[200%] bg-page p-3 focus:translate-y-0">
         Skip to content
       </a>
       <GlowShaders />
       <MainNavigation />
-      <main id="main">{children}</main>
+      <main id="main" tabIndex={-1}>{children}</main>
       <Footer />
     </>
   );

@@ -1,8 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useLayoutEffect, useRef, useState } from "react";
 import { ArrowDown, Menu, Phone, X } from "lucide-react";
-import { MAILTO, NAME, PHONE, TEL } from "@/lib/profile";
+import { EMAIL, MAILTO, NAME, PHONE, TEL } from "@/lib/profile";
 import { buttonClass } from "@/components/el/ui";
 
 const sections = [
@@ -58,7 +59,7 @@ export function MainNavigation() {
       <header ref={header} data-theme="blue" className="main-navigation fixed inset-x-0 top-0 z-50">
         <div className="nav-blur" aria-hidden="true" />
         <div className="relative flex items-center justify-between gap-1 px-4 py-4 sm:px-8 lg:px-10 xl:grid xl:grid-cols-[1fr_auto_1fr]">
-          <a href="/#home" className={`w-fit ${wordmark}`}>{NAME}</a>
+          <Link href="/#home" className={`w-fit ${wordmark}`}>{NAME}</Link>
           <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex xl:gap-10">
             {sections.map(([text, id]) => (
               <a key={id} href={`/#${id}`} className="py-2 text-[15px] hover:opacity-65 motion-safe:transition-opacity">
@@ -114,7 +115,7 @@ export function MainNavigation() {
       >
         <div className="flex min-h-full flex-col px-4 sm:px-8">
           <div className="flex items-center justify-between py-4">
-            <a href="/#home" className={wordmark}>{NAME}</a>
+            <Link href="/#home" className={wordmark}>{NAME}</Link>
             <button type="button" aria-label="Close main menu" className="grid size-10 cursor-pointer place-items-center">
               <X size={22} aria-hidden="true" />
             </button>
@@ -129,7 +130,7 @@ export function MainNavigation() {
           </nav>
           <div className="mt-auto flex flex-col gap-3 py-8">
             <a href={TEL} className={buttonClass("secondary", "lg")}>{PHONE}</a>
-            <a href={MAILTO} className={buttonClass("primary", "lg")}>Email Ken</a>
+            <a href={MAILTO} className={buttonClass("primary", "lg")}>{EMAIL}</a>
           </div>
         </div>
       </dialog>
